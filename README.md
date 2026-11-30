@@ -43,10 +43,11 @@ The device's heartbeat mode is not used, because it reports counts per second ra
 
 ### MQTT
 
-The readings are published as a JSON object to the configured topic, with QoS 0 and without the retain flag:
+The readings are published as a JSON object to the configured topic, with QoS 0, retained (so a subscriber has the latest at
+once); `ts` is when they were read (unix seconds), since a retained message alone can not say whether it is today's:
 
 ```json
-{"cpm":18,"acpm":17.42,"usvh":0.12}
+{"cpm":18,"acpm":17.42,"usvh":0.12,"ts":1796058000}
 ```
 
 The `mqtt-server` setting takes these forms:

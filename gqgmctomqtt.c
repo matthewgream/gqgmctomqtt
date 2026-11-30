@@ -510,8 +510,10 @@ void cpm_display(const readings_t *readings) {
 }
 
 void cpm_publish_mqtt(const readings_t *readings, const char *topic) {
-    char json_payload[128];
-    sprintf(json_payload, "{\"cpm\":%d,\"acpm\":%.2f,\"usvh\":%.2f}", readings->cpm, readings->acpm, readings->usvh);
+    // ts: when read (unix seconds) - retained, the message alone can not say whether it is today's
+    char json_payload[160];
+    snprintf(json_payload, sizeof(json_payload), "{\"cpm\":%d,\"acpm\":%.2f,\"usvh\":%.2f,\"ts\":%lld}", readings->cpm, readings->acpm, readings->usvh,
+             (long long)time(NULL));
     mqtt_send(topic, json_payload, (int)strlen(json_payload));
 }
 
