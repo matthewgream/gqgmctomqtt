@@ -77,7 +77,7 @@ void printf_stderr(const char *format, ...) {
 
 #define MQTT_CONNECT_TIMEOUT 60
 #define MQTT_PUBLISH_QOS 0
-#define MQTT_PUBLISH_RETAIN false
+#define MQTT_PUBLISH_RETAIN true
 
 #include "include/mqtt_linux.h"
 
